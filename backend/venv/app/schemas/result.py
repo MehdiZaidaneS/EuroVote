@@ -1,7 +1,7 @@
 
 
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from schemas.country import CountryResponse
 
 class ResultsCreate(BaseModel):
@@ -27,5 +27,5 @@ class ResultsResponse(BaseModel):
     img: str
     country: CountryResponse
 
-    class Config:
-        from_attributes = True
+    
+    model_config = ConfigDict(from_attributes=True)

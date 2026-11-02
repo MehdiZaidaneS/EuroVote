@@ -3,19 +3,13 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from core.database import SessionLocal
 from crud.user import create_user, get_users, get_user
 from schemas.user import UserCreate, UserResponse
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+from core.database import get_db
 
 
 @router.post("/", response_model=UserResponse)
@@ -36,4 +30,13 @@ def read_users(db: Session = Depends(get_db)):
 
 @router.get("/{user_id}", response_model=UserResponse)
 def read_user(user_id: str, db: Session = Depends(get_db)):
-    return get_user(db, user_id)
+
+    user = get_user(db, user_id)
+
+    if user is None:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return user

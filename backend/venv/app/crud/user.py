@@ -2,18 +2,21 @@ from sqlalchemy.orm import Session
 from models.user import User
 
 def create_user(db: Session, name: str):
-    user = db.query(User).filter(User.name == name).first()
 
-    if user is None:
-        new_user = User(name=name)
+    existing_user = db.query(User).filter(
+        User.name == name
+    ).first()
 
-        db.add(new_user)
-        db.commit()
-        db.refresh(new_user)
+    if existing_user:
+        return None
 
-        return new_user
+    new_user = User(name=name)
 
-    return user
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+
+    return new_user
 
 def get_users(db: Session):
     return db.query(User).all()

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class RoomCreate(BaseModel):
@@ -13,9 +13,8 @@ class PlayerResponse(BaseModel):
     id: str
     name: str
 
-    class Config:
-        from_attributes = True
-
+    
+    model_config = ConfigDict(from_attributes=True)
 
 class RoomResponse(BaseModel):
     id: str
@@ -23,5 +22,5 @@ class RoomResponse(BaseModel):
     code: str
     players: list[PlayerResponse]
 
-    class Config:
-        from_attributes = True
+    
+    model_config = ConfigDict(from_attributes=True)

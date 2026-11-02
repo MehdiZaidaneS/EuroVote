@@ -1,7 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
-from core.database import SessionLocal
 from crud.room import (
     create_room,
     get_room,
@@ -14,13 +12,7 @@ from schemas.room import RoomCreate, RoomResponse, JoinRoomCreate
 
 router = APIRouter(prefix="/rooms", tags=["Rooms"])
 
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+from core.database import get_db
 
 
 @router.post("/", response_model=RoomResponse)

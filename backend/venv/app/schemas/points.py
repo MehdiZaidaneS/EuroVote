@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 
 from schemas.country import CountryResponse
@@ -20,5 +20,5 @@ class PointsResponse(BaseModel):
     room_id: str
     country: CountryResponse
 
-    class Config:
-        from_attributes = True
+    
+    model_config = ConfigDict(from_attributes=True)

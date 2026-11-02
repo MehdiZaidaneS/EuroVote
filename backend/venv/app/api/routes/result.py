@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from core.database import SessionLocal
+
 from crud.result import (
     create_result,
     get_results_by_year,
@@ -12,17 +12,14 @@ from schemas.result import ResultsCreate, ResultsResponse
 router = APIRouter(prefix="/results", tags=["Results"])
 
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
+from core.database import get_db
 
 @router.post("/", response_model=ResultsResponse)
-def create_result_route(result: ResultsCreate,db: Session = Depends(get_db)):
-    return create_result(
+def create_result_route(
+    result: ResultsCreate,
+    db: Session = Depends(get_db)
+):
+    new_result = create_result(
         db,
         result.country_id,
         result.points,
@@ -34,6 +31,10 @@ def create_result_route(result: ResultsCreate,db: Session = Depends(get_db)):
         result.img
     )
 
+    if new_result is None:
+        raise HTTPException(status_code=404, detail="Country not found")
+
+    return new_result
 
 @router.get("/year/{year}", response_model=list[ResultsResponse])
 def get_results_for_year(year: int,db: Session = Depends(get_db)):

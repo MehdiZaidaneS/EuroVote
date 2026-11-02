@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,ConfigDict
 
 class CountryCreate(BaseModel):
     country_name: str
@@ -14,5 +14,5 @@ class CountryResponse(BaseModel):
     last_participation_year:int
     last_participation_pos: int
 
-    class Config:
-        from_attributes = True
+   
+    model_config = ConfigDict(from_attributes=True)

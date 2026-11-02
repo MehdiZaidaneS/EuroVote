@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from core.database import SessionLocal
 from crud.points import (
     give_points,
     get_all_points_from_user,
@@ -11,15 +10,9 @@ from crud.points import (
 )
 from schemas.points import PointsCreate, PointsResponse, PositionCreate
 
+from core.database import get_db
+
 router = APIRouter(prefix="/points", tags=["Points"])
-
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.post("/{room_id}/{player_id}/{country_id}", response_model=PointsResponse)
@@ -87,6 +80,6 @@ def get_country_points(
     result = get_point_from_country(db, room_id, player_id, country_id)
 
     if result is None:
-        return None
+        raise HTTPException(status_code=404, detail="Points not found")
 
     return result

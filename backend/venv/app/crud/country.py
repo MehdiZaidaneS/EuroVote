@@ -18,7 +18,7 @@ def create_country(
     )
 
     if existing_country is not None:
-        return existing_country
+        return None
 
     country = Country(
         country_name=country_name,
