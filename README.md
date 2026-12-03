@@ -9,15 +9,14 @@
 
 <div align="center">
 
-  <img src="images/Eurovote1.png" width="25%">
-  <img src="images/Eurovote2.png" width="25%">
-  <img src="images/Eurovote3.png" width="25%">
-
-  <br><br>
-
-  <img src="images/Eurovote4.png" width="25%">
-  <img src="images/Eurovote5.png" width="25%">
-  <img src="images/Eurovote6.png" width="25%">
+  <img src="images/Eurovote1.png" width="50%">
+  <img src="images/Eurovote2.png" width="50%">
+  <br>
+  <img src="images/Eurovote3.png" width="50%">
+  <img src="images/Eurovote4.png" width="50%">
+  <br>
+  <img src="images/Eurovote5.png" width="50%">
+  <img src="images/Eurovote6.png" width="50%">
 
 </div>
 
