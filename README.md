@@ -7,7 +7,9 @@
 
 ## Screenshots
 
-<div align="center">
+[Live Demo here](https://euro-vote.vercel.app)
+
+<div>
 
   <img src="images/Eurovote1.png" width="50%">
   <img src="images/Eurovote2.png" width="50%">
